@@ -21,7 +21,7 @@
 3. **Interactive Streamlit Web Dashboard**:
    - Sleek glassmorphic dark theme UI with real-time text analysis, Plotly visual analytics, batch CSV processing, and system architecture docs.
 4. **Structured Logging & Persistent CSV Storage**:
-   - Centralized logging ([logs/sentimentiq.log](logs/sentimentiq.log)) and auto-incrementing, timestamped prediction persistence with history search, CSV exporting, and clearing.
+   - Centralized logging (written to `logs/sentimentiq.log` at runtime) and auto-incrementing, timestamped prediction persistence with history search, CSV exporting, and clearing.
 
 ---
 
@@ -97,7 +97,14 @@ SARCASM_MODEL=helinivan/english-sarcasm-detector
 LOG_LEVEL=INFO
 ```
 
-### 4. Unified Application Launch
+### 4. Train the Models (first time only)
+Trained model files (`models/*.pkl`) and raw datasets (`data/raw/`) are not stored in git, so generate them first. Run these notebooks in order from the `notebooks/` folder:
+
+1. `00_download_datasets.ipynb` downloads the datasets.
+2. `04_sentiment_training.ipynb` trains the sentiment model and the TF-IDF vectorizer.
+3. `05_emotion_training.ipynb` trains the emotion model.
+
+### 5. Unified Application Launch
 To launch both the **FastAPI Backend** and **Streamlit Web App** simultaneously:
 ```bash
 uv run python run.py
